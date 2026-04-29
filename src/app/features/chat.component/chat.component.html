@@ -1,0 +1,48 @@
+<mat-card class="chat-card">
+
+  <!-- HEADER -->
+  <mat-toolbar color="primary">Chatbot</mat-toolbar>
+
+  <!-- MESSAGES -->
+  <div class="messages" #scrollContainer>
+
+    @for (msg of messages; track $index) {
+      <div class="message-wrapper" [ngClass]="msg.sender">
+        <div class="message-bubble">
+          {{ msg.text }}
+        </div>
+      </div>
+    }
+
+    @if (loading) {
+      <div class="message-wrapper bot">
+        <div class="message-bubble typing">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    }
+
+  </div>
+
+  <!-- INPUT (Reactive Form) -->
+  <form [formGroup]="messageForm" class="input-area">
+
+    <mat-form-field appearance="outline" class="input-field">
+      <input
+        matInput
+        formControlName="input"
+        (keyup.enter)="sendMessage()"
+        placeholder="Type a message..." />
+    </mat-form-field>
+
+    <button
+      mat-icon-button
+      color="primary"
+      (click)="sendMessage()"
+      [disabled]="loading || !messageForm.value.input?.trim()">
+      <mat-icon>send</mat-icon>
+    </button>
+
+  </form>
+
+</mat-card>
